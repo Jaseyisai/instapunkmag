@@ -1860,12 +1860,33 @@ export default function PunkHub() {
     return () => clearInterval(interval);
   }, []);
 
-  const scrollToSection = (sec) => {
+  const pendingScrollRef = useRef(null);
+
+  const scrollToSection = (sec, targetId = null) => {
     setActiveSection(sec);
     setMenuOpen(false);
     setMoreOpen(false);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    pendingScrollRef.current = targetId;
+    if (!targetId) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
+
+  // After the active section renders, scroll to any pending in-page target
+  // (e.g. a quiz anchor) since its element only exists once the section is shown.
+  useEffect(() => {
+    const targetId = pendingScrollRef.current;
+    if (!targetId) return;
+    pendingScrollRef.current = null;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }, [activeSection]);
 
   return (
     <div className="punk-hub">
@@ -2195,7 +2216,8 @@ export default function PunkHub() {
         .hero::before {
           content: '';
           position: absolute; inset: 0;
-          background: 
+          pointer-events: none;
+          background:
             repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(204,0,0,0.03) 30px, rgba(204,0,0,0.03) 31px),
             repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(204,0,0,0.03) 30px, rgba(204,0,0,0.03) 31px);
         }
@@ -2236,7 +2258,7 @@ export default function PunkHub() {
         }
 
         .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; position: relative; z-index: 1; }
-        .hero-quiz-links { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
+        .hero-quiz-links { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; position: relative; z-index: 1; }
 
         .cta-btn {
           font-family: 'Share Tech Mono', monospace;
@@ -2253,6 +2275,7 @@ export default function PunkHub() {
         .diagonal-tape {
           position: absolute; top: 0; right: 0;
           width: 300px; height: 300px;
+          pointer-events: none;
           background: repeating-linear-gradient(-45deg, var(--red) 0, var(--red) 2px, transparent 2px, transparent 20px);
           opacity: 0.08;
         }
@@ -3288,11 +3311,11 @@ export default function PunkHub() {
             </div>
             <div className="hero-quiz-links">
               <a href="#home-quiz" className="cta-btn cta-secondary" style={{textDecoration:"none", display:"inline-block"}}>Home Quiz</a>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("HISTORY")}>History Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MUSIC")}>Music Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEDIA")}>Media Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("WOMEN IN PUNK")}>Women in Punk Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("CHRISTIAN PUNK")}>Christian Punk Quiz</button>
+              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("HISTORY", "history-quiz")}>History Quiz</button>
+              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MUSIC", "music-quiz")}>Music Quiz</button>
+              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEDIA", "media-quiz")}>Media Quiz</button>
+              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("WOMEN IN PUNK", "women-punk-quiz")}>Women in Punk Quiz</button>
+              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("CHRISTIAN PUNK", "christian-punk-quiz")}>Christian Punk Quiz</button>
             </div>
           </section>
 
