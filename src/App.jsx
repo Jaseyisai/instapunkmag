@@ -3283,16 +3283,12 @@ export default function PunkHub() {
             <h1 className="hero-title">One Sound.<br /><em>No Rules.</em><br />All Culture.</h1>
             <p className="hero-sub">// THE COMPLETE PUNK CULTURE HUB //</p>
             <div className="hero-ctas">
-              <button type="button" className="cta-btn cta-primary" onClick={() => scrollToSection("ARTICLES")}>READ LATEST ARTICLES</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEET SID")}>MEET SID →</button>
-            </div>
-            <div className="hero-quiz-links">
-              <a href="#home-quiz" className="cta-btn cta-secondary" style={{textDecoration:"none", display:"inline-block"}}>Home Quiz</a>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("HISTORY")}>History Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MUSIC")}>Music Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEDIA")}>Media Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("WOMEN IN PUNK")}>Women in Punk Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("CHRISTIAN PUNK")}>Christian Punk Quiz</button>
+              <button className="cta-btn cta-primary" onClick={() => scrollToSection("ARTICLES")}>
+                Read Latest Articles
+              </button>
+              <button className="cta-btn cta-secondary" onClick={() => scrollToSection("MEET SID")}>
+                Meet SID
+              </button>
             </div>
           </section>
 
@@ -3339,7 +3335,6 @@ export default function PunkHub() {
                   <span className="home-chip-arrow">→</span>
                 </div>
               ))}
-              <button className="home-see-all" onClick={() => scrollToSection("ARTICLES")}>SEE ALL ARTICLES →</button>
             </div>
 
             <div id="home-quiz">
