@@ -2236,7 +2236,6 @@ export default function PunkHub() {
         }
 
         .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; position: relative; z-index: 1; }
-        .hero-quiz-links { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-top: 1rem; }
 
         .cta-btn {
           font-family: 'Share Tech Mono', monospace;
@@ -3286,14 +3285,6 @@ export default function PunkHub() {
               <button type="button" className="cta-btn cta-primary" onClick={() => scrollToSection("ARTICLES")}>READ LATEST ARTICLES</button>
               <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEET SID")}>MEET SID →</button>
             </div>
-            <div className="hero-quiz-links">
-              <a href="#home-quiz" className="cta-btn cta-secondary" style={{textDecoration:"none", display:"inline-block"}}>Home Quiz</a>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("HISTORY")}>History Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MUSIC")}>Music Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("MEDIA")}>Media Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("WOMEN IN PUNK")}>Women in Punk Quiz</button>
-              <button type="button" className="cta-btn cta-secondary" onClick={() => scrollToSection("CHRISTIAN PUNK")}>Christian Punk Quiz</button>
-            </div>
           </section>
 
           <div className="section-wrap">
@@ -3340,10 +3331,6 @@ export default function PunkHub() {
                 </div>
               ))}
               <button className="home-see-all" onClick={() => scrollToSection("ARTICLES")}>SEE ALL ARTICLES →</button>
-            </div>
-
-            <div id="home-quiz">
-              <PunkTypeQuiz />
             </div>
 
             <div className="manifesto">
